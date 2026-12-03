@@ -1428,8 +1428,8 @@ html { scrollbar-gutter: stable; }
 .papp:hover .papp-icon { transform: rotate(-6deg) scale(1.06); }
 .papp-type { padding: 3px 8px 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: .62rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #9a9a9a; }
 .papp-name { font-family: var(--display); font-size: 1.02rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; unicode-bidi: plaintext; }
-.papp-desc { font-size: .8rem; line-height: 1.5; color: var(--muted); text-align: start; unicode-bidi: plaintext; }
-.papp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; font-size: .72rem; color: #a8a8a8; }
+.papp-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: calc(2 * 1.5em); font-size: .8rem; line-height: 1.5; color: var(--muted); text-align: start; unicode-bidi: plaintext; }
+.papp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; font-size: .72rem; color: #a8a8a8; }
 .papp-host { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .papp-go { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: #9a9a9a; transition: background .4s var(--ease), color .3s, box-shadow .4s var(--ease), translate .5s var(--ease); }
 .papp-go svg { width: 14px; height: 14px; transition: transform .5s var(--ease); }
