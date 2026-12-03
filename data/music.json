@@ -5,6 +5,24 @@
       "by": "Ben",
       "cover": "/assets/img/images.jpeg",
       "link": "https://www.iranketab.ir/book/305-the-silmarillion"
+    },
+    {
+      "title": "The Dark Side of the Moon",
+      "by": "Pink Floyd",
+      "cover": "/assets/img/Music/dark-side-of-the-moon.jpg",
+      "link": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
+    },
+    {
+      "title": "Kind of Blue",
+      "by": "Miles Davis",
+      "cover": "/assets/img/Music/kind-of-blue.jpg",
+      "link": "https://en.wikipedia.org/wiki/Kind_of_Blue"
+    },
+    {
+      "title": "Selected Ambient Works 85–92",
+      "by": "Aphex Twin",
+      "cover": "/assets/img/Music/selected-ambient-works.jpg",
+      "link": "https://en.wikipedia.org/wiki/Selected_Ambient_Works_85%E2%80%9392"
     }
   ]
 }

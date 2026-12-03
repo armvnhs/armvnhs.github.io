@@ -2,9 +2,33 @@
   "items": [
     {
       "title": "12 Angry Men",
-      "by": " Sidney Lumet",
+      "by": "Sidney Lumet",
       "cover": "/assets/img/images.jpg",
       "link": "https://www.imdb.com/title/tt0050083/"
+    },
+    {
+      "title": "Forrest Gump",
+      "by": "Robert Zemeckis",
+      "cover": "/assets/img/Forrest Gump.jpg",
+      "link": "https://www.imdb.com/title/tt0109830/"
+    },
+    {
+      "title": "Blade Runner 2049",
+      "by": "Denis Villeneuve",
+      "cover": "/assets/img/Films/blade-runner-2049.jpg",
+      "link": "https://www.imdb.com/title/tt1856101/"
+    },
+    {
+      "title": "In the Mood for Love",
+      "by": "Wong Kar-wai",
+      "cover": "/assets/img/Films/in-the-mood-for-love.jpg",
+      "link": "https://www.imdb.com/title/tt0118694/"
+    },
+    {
+      "title": "The Grand Budapest Hotel",
+      "by": "Wes Anderson",
+      "cover": "/assets/img/Films/grand-budapest-hotel.jpg",
+      "link": "https://www.imdb.com/title/tt2278388/"
     }
   ]
 }

@@ -21,6 +21,21 @@
       "category": "Design",
       "cover": "/assets/img/cover1-1.avif",
       "link": "http://google.com/"
+    },
+    {
+      "title": "Nava",
+      "category": "Sticker",
+      "cover": "/assets/img/Projects/nava-stickers.jpg"
+    },
+    {
+      "title": "Rahnama",
+      "category": "Brand Identity",
+      "cover": "/assets/img/Projects/rahnama-identity.jpg"
+    },
+    {
+      "title": "Sepehr Studio",
+      "category": "Website",
+      "cover": "/assets/img/Projects/sepehr-website.jpg"
     }
   ]
 }

@@ -5,6 +5,24 @@
       "by": "Talkin",
       "cover": "/assets/img/b13127229d89463582d1299bfd1f8c8d.webp",
       "link": "https://www.iranketab.ir/book/305-the-silmarillion"
+    },
+    {
+      "title": "The Left Hand of Darkness",
+      "by": "Ursula K. Le Guin",
+      "cover": "/assets/img/Books/left-hand-of-darkness.jpg",
+      "link": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness"
+    },
+    {
+      "title": "Invisible Cities",
+      "by": "Italo Calvino",
+      "cover": "/assets/img/Books/invisible-cities.jpg",
+      "link": "https://en.wikipedia.org/wiki/Invisible_Cities"
+    },
+    {
+      "title": "The Elements of Typographic Style",
+      "by": "Robert Bringhurst",
+      "cover": "/assets/img/Books/elements-of-typographic-style.jpg",
+      "link": "https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style"
     }
   ]
 }
