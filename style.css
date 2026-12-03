@@ -157,7 +157,7 @@ h1 {
   background: #1b1b1b;
   color: #fff;
   text-decoration: none;
-  transition: transform .45s var(--ease);
+  transition: transform .45s var(--ease), filter .45s var(--ease), opacity .45s var(--ease);
 }
 .card > img {
   position: absolute;
@@ -1222,7 +1222,7 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 560px) { .lw-cell { height: 96px; padding: 0 12px; } .lw-cell img { height: 44px; max-width: 110px; } }
 
 .logo-wall { gap: 12px; overflow: visible; border: 0; border-radius: 0; background: none; }
-.lw-cell { height: 150px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: #fafafa; transition: background .4s, border-color .4s, transform .6s var(--ease); }
+.lw-cell { height: 150px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: #fafafa; transition: background .4s, border-color .4s, transform .6s var(--ease), filter .45s var(--ease), opacity .45s var(--ease); }
 .lw-cell img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 .lw-cell:hover { border-color: #cfcfcf; background: #fff; transform: translateY(-3px); }
 @media (max-width: 560px) { .logo-wall { gap: 8px; } .lw-cell { height: 104px; padding: 16px; border-radius: 18px; } .lw-cell img { height: 100%; max-width: none; } }
@@ -1237,9 +1237,9 @@ html { scrollbar-gutter: stable; }
 .hero .avatar:hover { transform: rotate(3deg) scale(1.05); }
 
 .prods { gap: 10px; border-top: 0; }
-.prod { padding: 14px 18px; border: 1px solid var(--line); border-radius: 22px; background: #fafafa; transition: background .4s, border-color .4s, transform .6s var(--ease); }
+.prod { padding: 14px 18px; border: 1px solid var(--line); border-radius: 22px; background: #fafafa; transition: background .4s, border-color .4s, transform .6s var(--ease), filter .45s var(--ease), opacity .45s var(--ease); }
 .wlist { gap: 10px; }
-.wrow, .wlist > .wrow:first-child { padding: 12px 18px 12px 12px; border: 1px solid var(--line); border-radius: 22px; background: #fafafa; transition: background .4s, border-color .4s, transform .6s var(--ease); }
+.wrow, .wlist > .wrow:first-child { padding: 12px 18px 12px 12px; border: 1px solid var(--line); border-radius: 22px; background: #fafafa; transition: background .4s, border-color .4s, transform .6s var(--ease), filter .45s var(--ease), opacity .45s var(--ease); }
 .wr-thumb { border-radius: 12px; }
 @media (hover: hover) {
   a.prod:hover, .wrow:hover { border-color: #cfcfcf; background: #fff; transform: translateY(-3px); }
@@ -1279,7 +1279,7 @@ html { scrollbar-gutter: stable; }
   box-shadow: 0 0 0 1px var(--line), 0 24px 38px -30px rgba(10, 10, 10, .7);
   text-decoration: none; isolation: isolate;
   transform: translateY(0);
-  transition: transform .65s var(--ease), box-shadow .5s var(--ease);
+  transition: transform .65s var(--ease), box-shadow .5s var(--ease), filter .45s var(--ease), opacity .45s var(--ease);
 }
 .brand:hover, .brand:focus-visible {
   z-index: 5; transform: translateY(-8px) scale(1.03);
@@ -1297,6 +1297,13 @@ html { scrollbar-gutter: stable; }
 }
 .brand:hover .brand-name, .brand:focus-visible .brand-name { opacity: 1; transform: translate(-50%, 0); }
 @media (hover: none) { .brand-name { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Focus: hovering one card softly blurs everything else in the same row, in every section. */
+.shelf-item, .app, .car-card { transition: filter .45s var(--ease), opacity .45s var(--ease); }
+@media (hover: hover) {
+  :is(.brands, .papps, .grid, .wlist, .prods, .shelf, .apps, .logo-wall):hover > :not(:hover) { filter: blur(3px); opacity: .5; }
+  .car-track:hover .car-slot:not(:hover) .car-card { filter: blur(3px); opacity: .45; }
+}
 
 /* Adapted from Bencho's "Carousel" (MIT, bencho.dev/licence). Its tokens are mapped to this site's own and defined on the root so nothing leaks out. */
 .car-fit { position: relative; width: 100%; height: calc(340px * var(--k, 1)); }
@@ -1396,11 +1403,11 @@ html { scrollbar-gutter: stable; }
 .block-foot .lang-toggle { order: 2; }
 
 /* Things I've built: each app is a tile with its own oversized initial sitting behind the text. */
-.papps { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: 14px; }
+.papps { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 12px; }
 .papp {
-  position: relative; display: flex; flex-direction: column; gap: 9px; padding: 22px; overflow: hidden;
-  border: 1px solid var(--line); border-radius: 26px; background: #fbfbfb; text-decoration: none; isolation: isolate;
-  transition: border-color .4s, transform .6s var(--ease), box-shadow .6s var(--ease), background .4s;
+  position: relative; display: flex; flex-direction: column; gap: 7px; padding: 16px 18px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 22px; background: #fbfbfb; text-decoration: none; isolation: isolate;
+  transition: border-color .4s, transform .6s var(--ease), box-shadow .6s var(--ease), background .4s, filter .45s var(--ease), opacity .45s var(--ease);
 }
 /* A dot grid fades out of the top corner, and the light behind it warms up on hover. */
 .papp::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(10, 10, 10, .1) 1px, transparent 0); background-size: 11px 11px; -webkit-mask-image: radial-gradient(115% 105% at 100% 0%, #000 0%, transparent 58%); mask-image: radial-gradient(115% 105% at 100% 0%, #000 0%, transparent 58%); opacity: .5; transition: opacity .55s var(--ease); }
@@ -1408,17 +1415,17 @@ html { scrollbar-gutter: stable; }
 .papp:hover { border-color: #d8d8d8; background: #fff; transform: translateY(-4px); box-shadow: 0 30px 50px -38px rgba(10, 10, 10, .95); }
 .papp:hover::before { opacity: 1; }
 .papp:hover::after { opacity: 1; }
-.papp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
-.papp-icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 8px 16px -12px rgba(10, 10, 10, .8); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+.papp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 0; }
+.papp-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 8px 16px -12px rgba(10, 10, 10, .8); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
 .papp-icon img { width: 100%; height: 100%; object-fit: cover; }
 .papp-icon b { font-size: 1.1rem; font-weight: 600; color: #b5b5b5; }
 .papp:hover .papp-icon { transform: rotate(-6deg) scale(1.06); }
-.papp-type { padding: 4px 10px 5px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #9a9a9a; }
-.papp-name { font-family: var(--display); font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; unicode-bidi: plaintext; }
-.papp-desc { font-size: .87rem; line-height: 1.55; color: var(--muted); text-align: start; unicode-bidi: plaintext; }
-.papp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: .78rem; color: #a8a8a8; }
+.papp-type { padding: 3px 8px 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: .62rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #9a9a9a; }
+.papp-name { font-family: var(--display); font-size: 1.02rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; unicode-bidi: plaintext; }
+.papp-desc { font-size: .8rem; line-height: 1.5; color: var(--muted); text-align: start; unicode-bidi: plaintext; }
+.papp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; font-size: .72rem; color: #a8a8a8; }
 .papp-host { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.papp-go { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: #9a9a9a; transition: background .4s var(--ease), color .3s, box-shadow .4s var(--ease), translate .5s var(--ease); }
+.papp-go { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: #9a9a9a; transition: background .4s var(--ease), color .3s, box-shadow .4s var(--ease), translate .5s var(--ease); }
 .papp-go svg { width: 14px; height: 14px; transition: transform .5s var(--ease); }
 .papp:hover .papp-go { background: var(--ink); color: #fff; box-shadow: 0 0 0 1px var(--ink); translate: 0 -2px; }
 .papp:hover .papp-go svg { transform: rotate(45deg); }
