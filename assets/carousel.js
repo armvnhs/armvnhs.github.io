@@ -13,10 +13,34 @@
   var BASE = 760;
   var wide = true;
 
+  /* A quiet mechanical click as the deck passes each card. It is synthesized, so the site ships no audio file. */
+  var audio = null;
+  function wake() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audio) { try { audio = new AC(); } catch (e) { return null; } }
+    if (audio.state === "suspended") audio.resume();
+    return audio;
+  }
+  function click() {
+    if (!audio || audio.state !== "running") return;
+    var ac = audio, t = ac.currentTime;
+    var osc = ac.createOscillator(), band = ac.createBiquadFilter(), gain = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(1150 + Math.random() * 170, t);
+    osc.frequency.exponentialRampToValueAtTime(520, t + 0.05);
+    band.type = "bandpass"; band.frequency.value = 1700; band.Q.value = 0.9;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+    osc.connect(band); band.connect(gain); gain.connect(ac.destination);
+    osc.start(t); osc.stop(t + 0.1);
+  }
+
   var track = root.querySelector(".car-track");
   var cap = document.querySelector(".car-cap-link");
   var slots = [], count = 0;
-  var turn = 0, raf = 0, shown = -1;
+  var turn = 0, raf = 0, shown = -1, clicked = false;
 
   function mod(n, m) { return ((n % m) + m) % m; }
 
@@ -68,7 +92,7 @@
       c.el.style.setProperty("--veil", sp.veil.toFixed(3));
     });
     var f = mod(Math.round(turn), slots.length);
-    if (f !== shown) { shown = f; caption(slots[f]); }
+    if (f !== shown) { shown = f; caption(slots[f]); if (clicked) click(); }
   }
 
 
@@ -150,6 +174,7 @@
     var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return;
     e.preventDefault();
+    clicked = !!wake();
     glide(Math.round(turn) + d);
   });
 
@@ -161,6 +186,8 @@
 
   root.addEventListener("pointerdown", function (e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    /* Browsers only allow audio after a real gesture, so the first press wakes it up. */
+    clicked = !!wake();
     cancelAnimationFrame(raf);
     drag = { id: e.pointerId, x0: e.clientX, t0: turn, moved: false };
   });

@@ -1299,10 +1299,9 @@ html { scrollbar-gutter: stable; }
 @media (hover: none) { .brand-name { opacity: 1; transform: translate(-50%, 0); } }
 
 /* Focus: hovering one card softly blurs everything else in the same row, in every section. */
-.shelf-item, .app, .car-card { transition: filter .45s var(--ease), opacity .45s var(--ease); }
+.shelf-item, .app { transition: filter .45s var(--ease), opacity .45s var(--ease); }
 @media (hover: hover) {
   :is(.brands, .papps, .grid, .wlist, .prods, .shelf, .apps, .logo-wall):hover > :not(:hover) { filter: blur(3px); opacity: .5; }
-  .car-track:hover .car-slot:not(:hover) .car-card { filter: blur(3px); opacity: .45; }
 }
 
 /* Adapted from Bencho's "Carousel" (MIT, bencho.dev/licence). Its tokens are mapped to this site's own and defined on the root so nothing leaks out. */
