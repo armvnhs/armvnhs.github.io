@@ -1270,25 +1270,19 @@ html { scrollbar-gutter: stable; }
 
 
 
-/* Companies: a hand of logo cards, fanned and overlapping, that straightens and lifts under the pointer. */
-.brands { display: flex; align-items: center; justify-content: center; max-width: 100%; padding: 18px 0 6px; }
+/* Companies: an even, aligned row of logo cards that keeps its rhythm on every screen. */
+.brands { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; max-width: 100%; padding: 18px 0 6px; }
 .brand {
-  position: relative; z-index: 1; display: block; flex: none;
-  width: min(134px, calc((100% + 20px * (var(--n, 6) - 1)) / var(--n, 6))); aspect-ratio: 1; margin-left: -20px;
-  border-radius: 32px; background: #fff;
+  position: relative; z-index: 1; display: block; flex: 0 1 132px;
+  width: 132px; aspect-ratio: 1; margin-left: 0;
+  border-radius: 28px; background: #fff;
   box-shadow: 0 0 0 1px var(--line), 0 24px 38px -30px rgba(10, 10, 10, .7);
   text-decoration: none; isolation: isolate;
-  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+  transform: translateY(0);
   transition: transform .65s var(--ease), box-shadow .5s var(--ease);
 }
-.brand:first-child { margin-left: 0; }
-.brand:nth-child(2) { --r: -6deg; --y: 8px; }
-.brand:nth-child(3) { --r: -2deg; --y: -6px; }
-.brand:nth-child(4) { --r: 2deg; --y: 4px; z-index: 2; }
-.brand:nth-child(5) { --r: 6deg; --y: -8px; }
-.brand:nth-child(6) { --r: -3deg; --y: 6px; }
 .brand:hover, .brand:focus-visible {
-  z-index: 5; transform: rotate(0deg) translateY(-14px) scale(1.05);
+  z-index: 5; transform: translateY(-8px) scale(1.03);
   box-shadow: 0 0 0 1px #d6d6d6, 0 34px 48px -30px rgba(10, 10, 10, .55);
 }
 .brand-mark { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; }
@@ -1471,9 +1465,8 @@ html { scrollbar-gutter: stable; }
 }
 
 @media (max-width: 560px) {
-  .brands { flex-wrap: wrap; gap: 10px; padding: 6px 0; }
-  .brand { width: calc(33.333% - 7px); margin-left: 0; border-radius: 22px; }
-  .brand:nth-child(n) { --r: 0deg; --y: 0px; }
+  .brands { gap: 10px; padding: 6px 0; }
+  .brand { flex: 0 0 calc(33.333% - 7px); width: auto; border-radius: 22px; }
   .brand-mark { padding: 18px; }
   .brand-name { bottom: 5px; font-size: .58rem; padding: 2px 8px 3px; }
 }
