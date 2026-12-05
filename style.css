@@ -780,7 +780,7 @@ div.product .product-bottom { display: none; }
 .block + .block { margin-top: 64px; }
 .shelf { display: flex; gap: 20px; margin-inline: -20px; padding: 10px 20px 22px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .shelf::-webkit-scrollbar { display: none; }
-.shelf.is-music { gap: 38px; }
+.shelf.is-music { gap: 52px; }
 .shelf-item { display: flex; flex: none; flex-direction: column; gap: 3px; width: 128px; text-decoration: none; scroll-snap-align: start; }
 .shelf.is-books .shelf-item { width: 116px; }
 .shelf-cover { position: relative; display: block; width: 100%; margin-bottom: 10px; isolation: isolate; }
@@ -795,15 +795,15 @@ div.product .product-bottom { display: none; }
 .is-music .shelf-cover { aspect-ratio: 1; }
 .is-music .shelf-cover img, .is-music .shelf-cover b { border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 12px 22px -10px rgba(20, 24, 40, .45); }
 .is-music .shelf-cover::before { content: ""; position: absolute; z-index: -1; top: 3%; left: 3%; width: 94%; height: 94%; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 20%, rgba(255, 255, 255, .13) 25%, transparent 30% 70%, rgba(255, 255, 255, .13) 75%, transparent 80%), radial-gradient(circle, #efe9dc 0 3%, hsl(var(--h, 220) 50% 56%) 4% 21%, transparent 22%), repeating-radial-gradient(circle, #0d0d0d 0 2px, #1b1b1b 2px 3px); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5); transform: translateX(20%); transition: transform .7s var(--ease); }
-.is-music .shelf-item:hover .shelf-cover::before, .is-music a.shelf-item:focus-visible .shelf-cover::before { transform: translateX(46%); animation: vinyl 3.4s linear .7s infinite; }
-@keyframes vinyl { from { transform: translateX(46%) rotate(0deg); } to { transform: translateX(46%) rotate(360deg); } }
+.is-music .shelf-item:hover .shelf-cover::before, .is-music a.shelf-item:focus-visible .shelf-cover::before { transform: translateX(32%); animation: vinyl 3.4s linear .7s infinite; }
+@keyframes vinyl { from { transform: translateX(32%) rotate(0deg); } to { transform: translateX(32%) rotate(360deg); } }
 .is-books .shelf-cover { aspect-ratio: 3 / 4; transform-origin: left center; transition: transform .8s var(--ease); }
 .is-books .shelf-cover img, .is-books .shelf-cover b { border-radius: 3px 7px 7px 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 14px 24px -10px rgba(20, 24, 40, .5); }
 .is-books .shelf-cover::before { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 14%; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(255, 255, 255, .22) 18%, rgba(0, 0, 0, .12) 34%, transparent 70%); pointer-events: none; }
 .is-books .shelf-cover::after { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; right: -5px; width: 6px; border-radius: 0 3px 3px 0; background: repeating-linear-gradient(90deg, #fff 0 1px, #d6d6d6 1px 2px); box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .4); }
 .is-books .shelf-item:hover .shelf-cover { transform: perspective(700px) rotateY(-28deg) translateY(-4px) scale(1.03); }
 .is-books .shelf-item:hover .shelf-cover img, .is-books .shelf-item:hover .shelf-cover b { box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 22px 18px 28px -10px rgba(20, 24, 40, .55); }
-.shelf-title { display: -webkit-box; overflow: hidden; font-size: .88rem; font-weight: 600; line-height: 1.3; text-align: left; unicode-bidi: plaintext; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.shelf-title { display: -webkit-box; min-height: 2.6em; overflow: hidden; font-size: .88rem; font-weight: 600; line-height: 1.3; text-align: left; unicode-bidi: plaintext; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .shelf-by { font-size: .8rem; text-align: left; unicode-bidi: plaintext; color: var(--muted); }
 .plist { list-style: none; padding: 0; }
 .prow { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease), color .3s; }
@@ -869,8 +869,8 @@ div.product .product-bottom { display: none; }
 [dir="rtl"] .is-books .shelf-item:hover .shelf-cover { transform: perspective(700px) rotateY(28deg) translateY(-4px) scale(1.03); }
 [dir="rtl"] .is-books .shelf-item:hover .shelf-cover img, [dir="rtl"] .is-books .shelf-item:hover .shelf-cover b { box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), -22px 18px 28px -10px rgba(20, 24, 40, .55); }
 [dir="rtl"] .is-music .shelf-cover::before { transform: translateX(-20%); }
-[dir="rtl"] .is-music .shelf-item:hover .shelf-cover::before, [dir="rtl"] .is-music a.shelf-item:focus-visible .shelf-cover::before { transform: translateX(-46%); animation: vinyl-r 3.4s linear .7s infinite; }
-@keyframes vinyl-r { from { transform: translateX(-46%) rotate(0deg); } to { transform: translateX(-46%) rotate(360deg); } }
+[dir="rtl"] .is-music .shelf-item:hover .shelf-cover::before, [dir="rtl"] .is-music a.shelf-item:focus-visible .shelf-cover::before { transform: translateX(-32%); animation: vinyl-r 3.4s linear .7s infinite; }
+@keyframes vinyl-r { from { transform: translateX(-32%) rotate(0deg); } to { transform: translateX(-32%) rotate(360deg); } }
 .shelf-title, .shelf-by { text-align: start; }
 .plist { display: flex; flex-direction: column; list-style: none; padding: 0; }
 .pcard { display: flex; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease); }
@@ -1285,30 +1285,33 @@ html { scrollbar-gutter: stable; }
   z-index: 5; transform: translateY(-8px) scale(1.03);
   box-shadow: 0 0 0 1px #d6d6d6, 0 34px 48px -30px rgba(10, 10, 10, .55);
 }
-.brand-mark { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; }
-.brand-mark img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: .5; transition: filter .55s, opacity .55s, transform .7s var(--ease); }
-.brand-mark b { font-size: 1.9rem; font-weight: 600; color: #c9c9c9; transition: opacity .4s var(--ease); }
-.brand:hover .brand-mark img, .brand:focus-visible .brand-mark img { filter: none; opacity: 0; transform: scale(.9); }
-.brand:hover .brand-mark b, .brand:focus-visible .brand-mark b { opacity: 0; }
-/* On hover the name takes over the whole card while the logo fades away. */
+.brand-mark { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; transition: padding .55s var(--ease); }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: .55; transition: filter .55s, opacity .55s, transform .7s var(--ease); }
+.brand-mark b { font-size: 1.9rem; font-weight: 600; color: #b9b9b9; transition: font-size .5s var(--ease), color .4s; }
+/* On hover the mark settles into the top half and the name reads beneath it, so both stay visible. */
+.brand:hover .brand-mark, .brand:focus-visible .brand-mark { padding: 26px 26px 62px; }
+.brand:hover .brand-mark img, .brand:focus-visible .brand-mark img { filter: none; opacity: 1; }
+.brand:hover .brand-mark b, .brand:focus-visible .brand-mark b { font-size: 1.25rem; color: var(--ink); }
 .brand-name {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  padding: 12px 13px; border-radius: inherit;
-  color: var(--ink); font-size: .84rem; font-weight: 600; letter-spacing: -.01em;
-  line-height: 1.2; text-align: center; text-wrap: balance; hyphens: auto;
-  opacity: 0; transform: translateY(7px); pointer-events: none;
-  transition: opacity .35s, transform .5s var(--ease);
+  position: absolute; inset: auto 8px 13px; display: grid; place-items: center;
+  color: var(--ink); font-family: var(--display); font-size: .83rem; font-weight: 600;
+  letter-spacing: -.015em; line-height: 1.25; text-align: center; text-wrap: balance;
+  -webkit-hyphens: auto; hyphens: auto;
+  opacity: 0; transform: translateY(6px) scale(.98); pointer-events: none;
+  transition: opacity .4s, transform .55s var(--ease);
 }
-.brand:hover .brand-name, .brand:focus-visible .brand-name { opacity: 1; transform: translateY(0); }
+.brand:hover .brand-name, .brand:focus-visible .brand-name { opacity: 1; transform: none; }
 @media (hover: none) {
-  .brand:active .brand-name { opacity: 1; transform: translateY(0); }
-  .brand:active .brand-mark img, .brand:active .brand-mark b { opacity: 0; }
+  .brand-mark { padding: 26px 26px 62px; }
+  .brand-mark img { filter: none; opacity: 1; }
+  .brand-mark b { font-size: 1.25rem; color: var(--ink); }
+  .brand-name { opacity: 1; transform: none; }
 }
 
 /* Focus: hovering one card softly blurs everything else in the same row, in every section. */
 .shelf-item, .app { transition: filter .45s var(--ease), opacity .45s var(--ease); }
 @media (hover: hover) {
-  :is(.brands, .papps, .grid, .wlist, .prods, .shelf, .apps, .logo-wall):hover > :not(:hover) { filter: blur(3px); opacity: .5; }
+  :is(.brands, .papps, .grid, .wlist, .prods, .apps, .logo-wall):hover > :not(:hover) { filter: blur(3px); opacity: .5; }
 }
 
 /* Adapted from Bencho's "Carousel" (MIT, bencho.dev/licence). Its tokens are mapped to this site's own and defined on the root so nothing leaks out. */
@@ -1480,8 +1483,10 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 560px) {
   .brands { gap: 10px; padding: 6px 0; }
   .brand { flex: 0 0 calc(33.333% - 7px); width: auto; border-radius: 22px; }
-  .brand-mark { padding: 18px; }
-  .brand-name { padding: 7px 8px; font-size: .64rem; }
+  .brand-mark { padding: 18px 18px 44px; }
+  .brand:hover .brand-mark, .brand:focus-visible .brand-mark { padding: 16px 16px 44px; }
+  .brand:hover .brand-mark b, .brand:focus-visible .brand-mark b { font-size: 1rem; }
+  .brand-name { inset: auto 6px 8px; font-size: .66rem; }
 }
 
 /* Footer: the email leads, then three quiet columns. */
