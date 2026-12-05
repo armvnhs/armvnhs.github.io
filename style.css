@@ -1688,3 +1688,7 @@ a.pj-card:focus-visible .pj-go { opacity: 1; transform: none; }
   .page-lead { font-size: .95rem; }
   .page-head + .block, .rs-head + .rs-stats { margin-top: 20px; }
 }
+
+/* The footer leads with the phone number, so it sits in tabular figures
+   without the tight tracking the display face carries. */
+.foot-mail[dir="ltr"] { letter-spacing: -.01em; font-variant-numeric: tabular-nums; }

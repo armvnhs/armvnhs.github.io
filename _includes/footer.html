@@ -2,7 +2,7 @@
 <footer class="foot">
 <div class="foot-talk">
 <span class="foot-kicker">{{ s.contactText | default: "Have a project in mind? Let's talk." }}</span>
-<a class="foot-mail" href="mailto:{{ s.email }}">{{ s.email }}</a>
+{%- if s.phone.size > 0 %}<a class="foot-mail" href="tel:{{ s.phone }}" dir="ltr">{{ s.phone }}</a>{%- elsif s.email.size > 0 %}<a class="foot-mail" href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif %}
 </div>
 <div class="foot-grid">
 <div class="foot-col">
@@ -25,7 +25,7 @@
 <div class="foot-col">
 <h2 class="foot-label">Contact</h2>
 <ul>
-{%- if s.email.size > 0 %}<li><a href="mailto:{{ s.email }}">Email</a></li>{%- endif %}
+{%- if s.phone.size > 0 %}<li><a href="tel:{{ s.phone }}" dir="ltr">Phone</a></li>{%- endif %}
 {%- if s.telegram.size > 0 %}<li><a href="{{ s.telegram }}" target="_blank" rel="noopener">Telegram</a></li>{%- endif %}
 <li><a href="/contact/">Contact form</a></li>
 </ul>
