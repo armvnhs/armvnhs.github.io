@@ -13,8 +13,9 @@
   var BASE = 760;
   var wide = true;
 
-  /* A quiet mechanical click as the deck passes each card. It is synthesized, so the site ships no audio file. */
-  var audio = null;
+  /* A real mechanical notch as the deck passes each card: the dry catch of a ratchet, the small hollow
+     body behind it and a quiet knock underneath. All three are synthesized, so the site ships no audio file. */
+  var audio = null, grain = null;
   function wake() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -22,19 +23,44 @@
     if (audio.state === "suspended") audio.resume();
     return audio;
   }
+  /* One short burst of noise, loud at the head and dead by the tail, shared by every layer of the click. */
+  function rasp(ac) {
+    if (grain) return grain;
+    var n = Math.max(256, Math.round(ac.sampleRate * 0.09));
+    grain = ac.createBuffer(1, n, ac.sampleRate);
+    var d = grain.getChannelData(0);
+    for (var i = 0; i < n; i++) {
+      var p = i / n;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - p, 3);
+    }
+    return grain;
+  }
+  function burst(ac, when, freq, q, level, life) {
+    var src = ac.createBufferSource(), band = ac.createBiquadFilter(), gain = ac.createGain();
+    src.buffer = rasp(ac);
+    band.type = "bandpass"; band.frequency.setValueAtTime(freq, when); band.Q.value = q;
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(level, when + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + life);
+    src.connect(band); band.connect(gain); gain.connect(ac.destination);
+    src.start(when); src.stop(when + life + 0.01);
+  }
   function click() {
     if (!audio || audio.state !== "running") return;
-    var ac = audio, t = ac.currentTime;
-    var osc = ac.createOscillator(), band = ac.createBiquadFilter(), gain = ac.createGain();
+    var ac = audio, t = ac.currentTime + 0.002, h = 0.93 + Math.random() * 0.14;
+    /* The dry catch of the movement, then the hollow resonance it leaves behind. */
+    burst(ac, t, 3400 * h, 1.1, 0.085, 0.05);
+    burst(ac, t + 0.002, 1200 * h, 4.5, 0.05, 0.07);
+    /* A quiet knock under the click, so it lands with weight instead of sounding like a beep. */
+    var osc = ac.createOscillator(), gain = ac.createGain();
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(1150 + Math.random() * 170, t);
-    osc.frequency.exponentialRampToValueAtTime(520, t + 0.05);
-    band.type = "bandpass"; band.frequency.value = 1700; band.Q.value = 0.9;
+    osc.frequency.setValueAtTime(190 * h, t);
+    osc.frequency.exponentialRampToValueAtTime(120 * h, t + 0.05);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
-    osc.connect(band); band.connect(gain); gain.connect(ac.destination);
-    osc.start(t); osc.stop(t + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.03, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.start(t); osc.stop(t + 0.07);
   }
 
   var track = root.querySelector(".car-track");

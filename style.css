@@ -1591,3 +1591,46 @@ html[data-lang="fa"] .post-head h1 { letter-spacing: 0; line-height: 1.55; }
 }
 html[data-lang="fa"] .bl-row-title { letter-spacing: 0; line-height: 1.6; }
 html[data-lang="fa"] .bl-lead { line-height: 1.95; }
+
+/* Projects: an editorial index — a lead piece when nothing is filtered, then covers with captions beneath. */
+.pj-head { margin: 26px 0 0; }
+.pj-eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #a8a8a8; }
+.pj-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-top: 10px; }
+.pj-title { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.pj-count { font-size: .8rem; font-weight: 500; letter-spacing: .04em; color: #a3a3a3; font-variant-numeric: tabular-nums; }
+.pj-lead { max-width: 30em; margin-top: 16px; font-size: 1.04rem; line-height: 1.85; color: var(--muted); }
+.pj-filters { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 34px; border-bottom: 1px solid var(--line); }
+.pj-tab { position: relative; display: inline-flex; align-items: baseline; gap: 7px; padding: 0 0 13px; font-size: .92rem; font-weight: 500; color: #8a8a8a; cursor: pointer; user-select: none; transition: color .3s; }
+.pj-tab span { font-size: .72rem; font-weight: 500; color: #c2c2c2; font-variant-numeric: tabular-nums; transition: color .3s; }
+.pj-tab::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 38px 26px; margin-top: 28px; }
+.pj-card { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+.pj-cover { position: relative; display: block; overflow: hidden; border-radius: 20px; background: #f1f1f1; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.pj-cover img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .95s var(--ease); }
+.pj-index { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; min-width: 28px; height: 26px; padding: 0 8px; border-radius: 999px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: .68rem; font-weight: 600; letter-spacing: .05em; color: #5c5c5c; font-variant-numeric: tabular-nums; }
+.pj-go { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 8px 20px -10px rgba(10, 10, 10, .6); opacity: 0; transform: translateY(8px) scale(.86); transition: opacity .35s, transform .55s var(--ease); }
+.pj-go svg { width: 15px; height: 15px; }
+.pj-meta { display: block; margin-top: 13px; }
+.pj-cat { display: block; font-size: .67rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: #a8a8a8; transition: color .35s; }
+.pj-name { display: block; margin-top: 6px; font-family: var(--display); font-size: 1.06rem; font-weight: 600; letter-spacing: -.018em; line-height: 1.3; text-align: start; unicode-bidi: plaintext; text-wrap: balance; transition: translate .55s var(--ease); }
+@media (hover: hover) {
+  .pj-tab:hover { color: var(--ink); }
+  .pj-tab:hover span { color: #8a8a8a; }
+  a.pj-card:hover .pj-cover img { transform: scale(1.045); }
+  a.pj-card:hover .pj-go { opacity: 1; transform: none; }
+  a.pj-card:hover .pj-name { translate: 3px 0; }
+  a.pj-card:hover .pj-cat { color: var(--ink); }
+}
+a.pj-card:focus-visible .pj-go { opacity: 1; transform: none; }
+@media (hover: none) { .pj-go { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; margin-top: 24px; }
+  .pj-cover { border-radius: 16px; }
+  .pj-index { top: 9px; left: 9px; min-width: 24px; height: 22px; font-size: .64rem; }
+  .pj-go { display: none; }
+  .pj-name { font-size: .95rem; }
+  .pj-cat { font-size: .62rem; }
+  .pj-filters { gap: 2px 18px; margin-top: 26px; }
+  .pj-tab { font-size: .86rem; padding-bottom: 11px; }
+  .pj-lead { font-size: .98rem; }
+}
