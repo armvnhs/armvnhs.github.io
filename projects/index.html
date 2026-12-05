@@ -8,7 +8,6 @@ title: Projects — Arman Haghshenas
 {%- assign groups = items | group_by: 'category' -%}
 <a class="back" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M11 5.5 4.5 12l6.5 6.5"/></svg></a>
 <header class="pj-head">
-<p class="pj-eyebrow">Selected work</p>
 <div class="pj-title-row">
 <h1 class="pj-title">Projects</h1>
 <p class="pj-count">{{ items.size }} {% if items.size == 1 %}project{% else %}projects{% endif %}{% if cats.size > 1 %} · {{ cats.size }} categories{% endif %}</p>
@@ -22,34 +21,25 @@ title: Projects — Arman Haghshenas
 #f-0:checked ~ .pj-filters [for="f-0"],
 {%- for c in cats %}
 #f-{{ forloop.index }}:checked ~ .pj-filters [for="f-{{ forloop.index }}"]{% unless forloop.last %},{% endunless %}
-{%- endfor %} { color: var(--ink); }
-#f-0:checked ~ .pj-filters [for="f-0"]::after,
+{%- endfor %} { background: var(--ink); border-color: var(--ink); color: #fff; }
+#f-0:checked ~ .pj-filters [for="f-0"] span,
 {%- for c in cats %}
-#f-{{ forloop.index }}:checked ~ .pj-filters [for="f-{{ forloop.index }}"]::after{% unless forloop.last %},{% endunless %}
-{%- endfor %} { transform: none; }
+#f-{{ forloop.index }}:checked ~ .pj-filters [for="f-{{ forloop.index }}"] span{% unless forloop.last %},{% endunless %}
+{%- endfor %} { color: rgba(255, 255, 255, .55); }
 {%- for c in cats %}
 #f-{{ forloop.index }}:checked ~ .pj-grid [data-cat]:not([data-cat="{{ c | slugify }}"]) { display: none; }
 {%- endfor %}
-#f-0:checked ~ .pj-grid .pj-card:first-child { grid-column: 1 / -1; }
-#f-0:checked ~ .pj-grid .pj-card:first-child .pj-cover img { aspect-ratio: 21 / 9; }
-#f-0:checked ~ .pj-grid .pj-card:first-child .pj-name { font-size: 1.35rem; }
-@media (max-width: 560px) {
-  #f-0:checked ~ .pj-grid .pj-card:first-child .pj-cover img { aspect-ratio: 4 / 3; }
-  #f-0:checked ~ .pj-grid .pj-card:first-child .pj-name { font-size: .95rem; }
-}
-{%- endif %}
+#f-0:focus-visible ~ .pj-filters [for="f-0"],
 {%- for c in cats %}
-#f-{{ forloop.index }}:focus-visible ~ .pj-filters [for="f-{{ forloop.index }}"] { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-{%- endfor %}
-#f-0:focus-visible ~ .pj-filters [for="f-0"] { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+#f-{{ forloop.index }}:focus-visible ~ .pj-filters [for="f-{{ forloop.index }}"]{% unless forloop.last %},{% endunless %}
+{%- endfor %} { outline: 2px solid var(--ink); outline-offset: 3px; }
+{%- endif %}
 </style>
 <input class="fr" type="radio" name="cat" id="f-0" checked>
 {%- if cats.size > 1 %}
 {%- for c in cats %}
 <input class="fr" type="radio" name="cat" id="f-{{ forloop.index }}">
 {%- endfor %}
-{%- endif %}
-{%- if cats.size > 1 %}
 <div class="pj-filters" role="group" aria-label="Filter projects by category">
 <label class="pj-tab" for="f-0">All<span>{{ items.size }}</span></label>
 {%- for c in cats %}
@@ -61,9 +51,9 @@ title: Projects — Arman Haghshenas
 <div class="pj-grid">
 {%- for p in items %}
 {%- if p.link.size > 0 -%}<a class="pj-card" data-cat="{{ p.category | slugify }}" href="{{ p.link }}" target="_blank" rel="noopener" aria-label="{{ p.title }} — {{ p.category }}">{%- else -%}<div class="pj-card" data-cat="{{ p.category | slugify }}">{%- endif -%}
-<span class="pj-cover">{%- if p.cover.size > 0 -%}<img src="{{ p.cover | uri_escape }}" alt="{{ p.title }}" width="1080" height="810" loading="lazy" decoding="async">{%- endif -%}<span class="pj-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="pj-go" aria-hidden="true">{% include icon.html name="arrow-up-right" %}</span></span>
-<span class="pj-meta"><span class="pj-cat">{{ p.category }}</span><span class="pj-name">{{ p.title }}</span></span>
-{%- if p.link.size > 0 -%}</a>{%- else -%}</div>{%- endif -%}
+<span class="pj-cover">{%- if p.cover.size > 0 -%}<img src="{{ p.cover | uri_escape }}" alt="{{ p.title }}" loading="lazy" decoding="async">{%- else -%}<b aria-hidden="true">{{ p.title | slice: 0 | upcase }}</b>{%- endif -%}<span class="pj-go" aria-hidden="true">{% include icon.html name="arrow-up-right" %}</span></span>
+<span class="pj-meta"><span class="pj-name" dir="auto">{{ p.title }}</span><span class="pj-cat">{{ p.category }}</span></span>
+{%- if p.link.size > 0 -%}</a>{%- else -%}</div>{%- endif %}
 {%- endfor %}
 </div>
 </div>
