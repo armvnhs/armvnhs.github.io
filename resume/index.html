@@ -4,57 +4,91 @@ nav: resume
 title: Resume — Arman Haghshenas
 ---
 {%- assign r = site.data.resume -%}
+{%- assign s = site.data.site -%}
 {%- assign cos = site.companies | sort: 'order' -%}
-{%- assign n = 0 -%}
-<header class="rs-head">
+{%- assign tools = site.data.software.items -%}
+<header class="cv-head">
 <a class="back" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M11 5.5 4.5 12l6.5 6.5"/></svg></a>
-<h1 class="page-title">{{ site.data.site.name }}</h1>
-{%- if r.summary.size > 0 %}<p class="page-lead" dir="auto">{{ r.summary }}</p>{%- endif %}
-{%- if r.pdf.size > 0 %}<a class="btn" href="{{ r.pdf | uri_escape }}" target="_blank" rel="noopener" download>Download PDF<span class="arrow">{% include icon.html name="download" %}</span></a>{%- endif %}
+<div class="cv-eyebrow"><span>Curriculum vitae</span>{%- if s.city.size > 0 %}<span>{{ s.city }}</span>{%- endif %}</div>
+<h1 class="cv-title">Resume</h1>
+{%- if r.summary.size > 0 %}<p class="cv-lead" dir="auto">{{ r.summary }}</p>{%- endif %}
+<div class="cv-actions">
+<a class="cv-mail" href="mailto:{{ s.email }}">{{ s.email }}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
+{%- if r.pdf.size > 0 %}<a class="cv-pdf" href="{{ r.pdf | uri_escape }}" target="_blank" rel="noopener" download>Download PDF<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg></a>{%- endif %}
+</div>
 </header>
-<div class="rs-stats">
+<div class="cv-facts">
 <div><b data-count="{{ r.years | default: 4 }}" data-suffix="+">0</b><span>Years of experience</span></div>
 <div><b data-count="{{ cos.size }}">0</b><span>Companies</span></div>
 <div><b data-count="{{ site.data.projects.items.size }}">0</b><span>Selected projects</span></div>
 </div>
+<div class="cv">
+<aside class="cv-rail" aria-label="Sections">
+<ol>
+{%- if cos.size > 0 %}<li><a href="#experience"><span>01</span>Experience</a></li>{%- endif %}
+{%- if tools.size > 0 %}<li><a href="#toolbox"><span>02</span>Toolbox</a></li>{%- endif %}
+{%- if r.skills.size > 0 %}<li><a href="#skills"><span>03</span>Skills</a></li>{%- endif %}
+{%- if r.education.size > 0 %}<li><a href="#education"><span>04</span>Education</a></li>{%- endif %}
+</ol>
+</aside>
+<div class="cv-body">
 {%- if cos.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="block">
-<div class="section-head"><h2 class="section-title"><span class="num">0{{ n }}</span>Experience</h2></div>
-<ol class="htl">
+<section class="cv-sec" id="experience">
+<div class="cv-sec-head"><h2>Experience</h2><span class="cv-sec-note">{{ cos.size }} roles</span></div>
+<ol class="cv-roles">
 {%- for c in cos %}
-<li><a class="htl-item" href="{{ c.url }}"><span class="htl-logo">{%- if c.logo.size > 0 -%}<img src="{{ c.logo | uri_escape }}" alt="" loading="lazy">{%- else -%}<b>{{ c.title | slice: 0 }}</b>{%- endif -%}</span><span class="htl-name">{{ c.title }}</span></a></li>
+<li><a class="cv-role" href="{{ c.url }}"><span class="cv-role-idx">0{{ forloop.index }}</span><span class="cv-role-logo">{%- if c.logo.size > 0 -%}<img src="{{ c.logo | uri_escape }}" alt="" loading="lazy">{%- else -%}<b>{{ c.title | slice: 0 }}</b>{%- endif -%}</span><span class="cv-role-name">{{ c.title }}</span><span class="cv-role-go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a></li>
 {%- endfor %}
 </ol>
 </section>
 {%- endif %}
-{%- if site.data.software.items.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="block">
-<div class="section-head"><h2 class="section-title"><span class="num">0{{ n }}</span>Toolbox</h2></div>
-<div class="marquee"><div class="mq-track">
-{%- for pass in (1..2) %}{%- for t in site.data.software.items %}
-<span class="mq-app"{% if pass == 2 %} aria-hidden="true"{% endif %}>{%- if t.icon.size > 0 -%}<img src="{{ t.icon | uri_escape }}" alt="" width="30" height="30" loading="lazy">{%- endif -%}{{ t.name }}</span>
-{%- endfor %}{%- endfor %}
-</div></div>
-</section>
-{%- endif %}
-{%- if r.skills.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="block">
-<div class="section-head"><h2 class="section-title"><span class="num">0{{ n }}</span>Skills</h2></div>
-<div class="marquee is-rev"><div class="mq-track">
-{%- for pass in (1..2) %}{%- for t in r.skills %}<span class="mq-chip"{% if pass == 2 %} aria-hidden="true"{% endif %}>{{ t }}</span>{%- endfor %}{%- endfor %}
-</div></div>
-</section>
-{%- endif %}
-{%- if r.education.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="block">
-<div class="section-head"><h2 class="section-title"><span class="num">0{{ n }}</span>Education</h2></div>
-<ul class="lrows">
-{%- for e in r.education %}<li><span class="lr-main" dir="auto"><b>{{ e.school }}</b>{%- if e.degree.size > 0 -%}<small>{{ e.degree }}</small>{%- endif -%}</span>{%- if e.period.size > 0 -%}<span class="lr-end">{{ e.period }}</span>{%- endif -%}</li>{%- endfor %}
+{%- if tools.size > 0 %}
+<section class="cv-sec" id="toolbox">
+<div class="cv-sec-head"><h2>Toolbox</h2><span class="cv-sec-note">{{ tools.size }} tools</span></div>
+<ul class="cv-tools">
+{%- for t in tools %}<li class="cv-tool">{%- if t.icon.size > 0 -%}<img src="{{ t.icon | uri_escape }}" alt="" width="22" height="22" loading="lazy">{%- endif -%}{{ t.name }}</li>{%- endfor %}
 </ul>
 </section>
 {%- endif %}
+{%- if r.skills.size > 0 %}
+<section class="cv-sec" id="skills">
+<div class="cv-sec-head"><h2>Skills</h2><span class="cv-sec-note">{{ r.skills.size }} disciplines</span></div>
+<p class="cv-skills">{%- for t in r.skills -%}<span class="cv-skill">{{ t }}</span>{%- unless forloop.last -%}<span class="cv-sep" aria-hidden="true">/</span>{%- endunless -%}{%- endfor -%}</p>
+</section>
+{%- endif %}
+{%- if r.education.size > 0 %}
+<section class="cv-sec" id="education">
+<div class="cv-sec-head"><h2>Education</h2><span class="cv-sec-note">{{ r.education.size }} entries</span></div>
+<ol class="cv-edu">
+{%- for e in r.education %}
+<li><span class="cv-edu-main"><b>{{ e.school }}</b>{%- if e.degree.size > 0 -%}<small>{{ e.degree }}</small>{%- endif -%}</span>{%- if e.period.size > 0 -%}<span class="cv-period">{{ e.period }}</span>{%- endif -%}</li>
+{%- endfor %}
+</ol>
+</section>
+{%- endif %}
+</div>
+</div>
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll(".cv-rail a")), map = {}, secs = [];
+  links.forEach(function(a){
+    var s = document.querySelector(a.getAttribute("href"));
+    if(!s) return;
+    map[s.id] = a;
+    secs.push(s);
+  });
+  if(!secs.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){a.classList.remove("is-on");a.removeAttribute("aria-current")});
+      var a = map[e.target.id];
+      if(!a) return;
+      a.classList.add("is-on");
+      a.setAttribute("aria-current", "true");
+    });
+  }, { rootMargin: "-18% 0px -62% 0px" });
+  secs.forEach(function(s){ io.observe(s); });
+})();
+</script>
 {% include footer.html %}

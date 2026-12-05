@@ -1,39 +1,57 @@
 {%- assign s = site.data.site -%}
 <footer class="foot">
-<div class="foot-talk">
-<span class="foot-kicker">{{ s.contactText | default: "Have a project in mind? Let's talk." }}</span>
-<a class="foot-mail" href="mailto:{{ s.email }}">{{ s.email }}</a>
+<div class="foot-lede">
+<div class="foot-say">
+<p class="foot-kick"><span class="foot-dot is-{{ s.status | default: 'available' }}"></span>{{ site.status_labels[s.status] | default: 'Available for new projects' }}</p>
+<p class="foot-h" dir="auto">{{ s.contactText | default: "Have a project in mind? Let's talk." }}</p>
+<a class="foot-mail" href="mailto:{{ s.email }}"><span>{{ s.email }}</span><span class="foot-mail-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>
 </div>
-<div class="foot-grid">
-<div class="foot-col">
-<h2 class="foot-label">Pages</h2>
-<ul>
-<li><a href="/">Home</a></li>
-<li><a href="/projects/">Projects</a></li>
-<li><a href="/favorites/">Favorites</a></li>
-<li><a href="/resume/">Resume</a></li>
-</ul>
-</div>
-<div class="foot-col">
-<h2 class="foot-label">Elsewhere</h2>
-<ul>
-{%- for l in s.social %}{%- if l.url.size > 0 %}
-<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
-{%- endif %}{%- endfor %}
-</ul>
-</div>
-<div class="foot-col">
-<h2 class="foot-label">Contact</h2>
-<ul>
-{%- if s.email.size > 0 %}<li><a href="mailto:{{ s.email }}">Email</a></li>{%- endif %}
-{%- if s.telegram.size > 0 %}<li><a href="{{ s.telegram }}" target="_blank" rel="noopener">Telegram</a></li>{%- endif %}
-<li><a href="/contact/">Contact form</a></li>
-</ul>
+<div class="foot-now">
+<p class="foot-micro">Local time</p>
+<p class="foot-clock" data-clock>—:—</p>
+{%- if s.city.size > 0 %}<p class="foot-place">{{ s.city }}</p>{%- endif %}
 </div>
 </div>
-<div class="foot-meta">
-<span class="foot-copy">© {{ 'now' | date: '%Y' }} {{ s.name }}</span>
-<span class="foot-place">{% if s.city.size > 0 %}{{ s.city }}{% endif %}</span>
+<div class="foot-bar">
+<nav class="foot-pages" aria-label="Footer">
+<a href="/"><span>01</span>Home</a>
+<a href="/projects/"><span>02</span>Projects</a>
+<a href="/favorites/"><span>03</span>Favorites</a>
+<a href="/resume/"><span>04</span>Resume</a>
+<a href="/contact/"><span>05</span>Contact</a>
+</nav>
+<div class="foot-links">
+{%- for l in s.social %}{%- if l.url.size > 0 %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{%- endif %}{%- endfor %}
+</div>
+</div>
+<div class="foot-sign">
+<span>© {{ 'now' | date: '%Y' }} {{ s.name }}</span>
 <a class="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
 </div>
+<p class="foot-word" aria-hidden="true">{{ s.name }}</p>
 </footer>
+<script>
+(function(){
+  var el = document.querySelector("[data-clock]");
+  if (el) {
+    var f = new Intl.DateTimeFormat("en-GB", { timeZone: "{{ s.timezone | default: 'Asia/Tehran' }}", hour: "2-digit", minute: "2-digit", hour12: false });
+    var tick = function(){ el.textContent = f.format(new Date()); };
+    tick();
+    setInterval(tick, 30000);
+  }
+  var w = document.querySelector(".foot-word");
+  if (!w) return;
+  var fit = function(){
+    w.style.fontSize = "";
+    var range = document.createRange();
+    range.selectNodeContents(w);
+    var tw = range.getBoundingClientRect().width;
+    if (!tw || !w.clientWidth) return;
+    var size = parseFloat(getComputedStyle(w).fontSize);
+    w.style.fontSize = (size * ((w.clientWidth - 1) / tw)).toFixed(2) + "px";
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  else fit();
+  addEventListener("resize", fit);
+})();
+</script>
