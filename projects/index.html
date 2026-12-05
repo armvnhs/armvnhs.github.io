@@ -6,12 +6,9 @@ title: Projects — Arman Haghshenas
 {%- assign items = site.data.projects.items -%}
 {%- assign cats = items | map: 'category' | compact | uniq -%}
 {%- assign groups = items | group_by: 'category' -%}
-<a class="back" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M11 5.5 4.5 12l6.5 6.5"/></svg></a>
 <header class="pj-head">
-<div class="pj-title-row">
+<a class="back" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M11 5.5 4.5 12l6.5 6.5"/></svg></a>
 <h1 class="pj-title">Projects</h1>
-<p class="pj-count">{{ items.size }} {% if items.size == 1 %}project{% else %}projects{% endif %}{% if cats.size > 1 %} · {{ cats.size }} categories{% endif %}</p>
-</div>
 <p class="pj-lead">Logos, sticker sets and identities made for studios, products and people.</p>
 </header>
 {%- if items.size > 0 %}

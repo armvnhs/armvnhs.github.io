@@ -1593,10 +1593,11 @@ html[data-lang="fa"] .bl-lead { line-height: 1.95; }
 
 /* Projects: a quiet gallery. Title, count, one lead line, filter pills, then
    covers held at 4:3 with the name and category on a single caption line. */
-.pj-head { margin-bottom: clamp(26px, 3.6vw, 34px); }
-.pj-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+.pj-head { margin-bottom: 0; padding-top: clamp(22px, 3vw, 34px); }
+.pj-head .back { width: 38px; height: 38px; margin: 0 0 18px; }
+.pj-head .back svg { width: 18px; height: 18px; }
+.pj-head + .block { margin-top: clamp(22px, 3vw, 28px); }
 .pj-title { font-family: var(--display); font-size: clamp(2rem, 5.4vw, 2.7rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
-.pj-count { font-size: .78rem; font-weight: 500; letter-spacing: .05em; color: #a3a3a3; font-variant-numeric: tabular-nums; }
 .pj-lead { max-width: 30em; margin-top: 12px; font-size: 1rem; line-height: 1.8; color: var(--muted); }
 .pj-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(22px, 3vw, 28px); }
 .pj-tab { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .84rem; font-weight: 500; line-height: 1.5; color: #7c7c7c; cursor: pointer; user-select: none; transition: border-color .35s, color .3s, background .35s; }
@@ -1621,7 +1622,8 @@ html[data-lang="fa"] .bl-lead { line-height: 1.95; }
 a.pj-card:focus-visible .pj-go { opacity: 1; transform: none; }
 @media (hover: none) { .pj-go { display: none; } }
 @media (max-width: 560px) {
-  .pj-head { margin-bottom: 24px; }
+  .pj-head .back { width: 36px; height: 36px; margin-bottom: 14px; }
+  .pj-head + .block { margin-top: 20px; }
   .pj-title { font-size: 1.9rem; }
   .pj-lead { margin-top: 10px; font-size: .95rem; }
   .pj-filters { gap: 6px; margin-bottom: 20px; }
