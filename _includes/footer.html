@@ -1,8 +1,18 @@
 {%- assign s = site.data.site -%}
 <footer class="foot">
 <div class="foot-talk">
+<div class="foot-invite">
 <span class="foot-kicker">{{ s.contactText | default: "Have a project in mind? Let's talk." }}</span>
 {%- if s.phone.size > 0 %}<a class="foot-mail" href="tel:{{ s.phone }}" dir="ltr">{{ s.phone }}</a>{%- elsif s.email.size > 0 %}<a class="foot-mail" href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif %}
+</div>
+<div class="foot-else">
+<h2 class="foot-label">Elsewhere</h2>
+<ul>
+{%- for l in s.social %}{%- if l.url.size > 0 %}
+<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
+{%- endif %}{%- endfor %}
+</ul>
+</div>
 </div>
 <div class="foot-grid">
 <div class="foot-col">
@@ -12,14 +22,6 @@
 <li><a href="/projects/">Projects</a></li>
 <li><a href="/favorites/">Favorites</a></li>
 <li><a href="/resume/">Resume</a></li>
-</ul>
-</div>
-<div class="foot-col">
-<h2 class="foot-label">Elsewhere</h2>
-<ul>
-{%- for l in s.social %}{%- if l.url.size > 0 %}
-<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
-{%- endif %}{%- endfor %}
 </ul>
 </div>
 <div class="foot-col">

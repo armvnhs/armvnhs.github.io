@@ -1692,3 +1692,57 @@ a.pj-card:focus-visible .pj-go { opacity: 1; transform: none; }
 /* The footer leads with the phone number, so it sits in tabular figures
    without the tight tracking the display face carries. */
 .foot-mail[dir="ltr"] { letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+
+/* Footer: the number on the left, the places on the right, so the invitation
+   fills its row instead of leaving a hole beside it. */
+.foot-talk { grid-template-columns: minmax(0, 1fr) auto; align-items: end; justify-items: stretch; gap: 22px 48px; }
+.foot-invite { display: grid; justify-items: start; gap: 10px; }
+.foot-else { justify-self: end; display: grid; justify-items: end; gap: 9px; text-align: end; }
+.foot-else .foot-label { margin: 0; }
+.foot-else ul { gap: 7px; }
+.foot-else li a { font-size: .86rem; color: #5a5a5a; }
+.foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px) {
+  .foot-talk { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .foot-else { justify-self: start; justify-items: start; text-align: start; }
+  .foot-else ul { grid-template-columns: repeat(2, auto); gap: 6px 20px; }
+}
+
+/* Experience on the resume: the roles as an index, one hairline row each,
+   with the mark in a small tile and the name doing the talking. */
+.xlist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.xlist li { border-bottom: 1px solid var(--line); }
+.xrow { display: grid; grid-template-columns: 24px 52px minmax(0, 1fr) 18px; align-items: center; gap: 16px; padding: 13px 0; text-decoration: none; }
+.xnum { font-size: .66rem; font-weight: 500; letter-spacing: .06em; color: #b5b5b5; font-variant-numeric: tabular-nums; }
+.xlogo { display: grid; place-items: center; width: 52px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.xlogo img { width: 30px; height: 30px; object-fit: contain; filter: grayscale(1); opacity: .62; transition: filter .4s, opacity .4s; }
+.xlogo b { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #b5b5b5; }
+.xname { font-family: var(--display); font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; text-align: start; unicode-bidi: plaintext; transition: translate .5s var(--ease); }
+.xgo { display: grid; place-items: center; color: #d0d0d0; transition: color .3s, transform .5s var(--ease); }
+.xgo svg { width: 13px; height: 13px; }
+@media (hover: hover) {
+  .xrow:hover .xlogo img { filter: none; opacity: 1; }
+  .xrow:hover .xname { translate: 4px 0; }
+  .xrow:hover .xgo { color: var(--ink); transform: translate(1px, -1px); }
+}
+@media (max-width: 560px) {
+  .xrow { grid-template-columns: 46px minmax(0, 1fr) 16px; gap: 12px; padding: 12px 0; }
+  .xnum { display: none; }
+  .xlogo { width: 46px; height: 36px; border-radius: 9px; }
+  .xlogo img { width: 26px; height: 26px; }
+  .xname { font-size: .98rem; }
+}
+
+/* Education on the resume: two cards, each with its number, the school and
+   the degree, so the section reads as a second kind of entry, not a list. */
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.edu-card { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: #fafafa; }
+.edu-num { font-size: .62rem; font-weight: 600; letter-spacing: .1em; color: #b0b0b0; font-variant-numeric: tabular-nums; }
+.edu-body h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; text-align: start; }
+.edu-body p { margin-top: 4px; font-size: .86rem; line-height: 1.55; color: var(--muted); text-align: start; }
+.edu-period { margin-top: auto; font-size: .74rem; color: #a3a3a3; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .edu { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .edu-card { padding: 15px 15px 16px; border-radius: 16px; }
+  .edu-body h3 { font-size: 1.02rem; }
+}
