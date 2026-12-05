@@ -4,7 +4,7 @@
   --line: #e4e4e4;
   --col: 720px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --display: "Geist", "Vazirmatn", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", "Vazirmatn", system-ui, sans-serif;
   --text: "Geist", "Vazirmatn", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -1018,7 +1018,6 @@ html[data-lang="fa"] .lang-toggle { border-color: var(--ink); background: var(--
   .card:hover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
 }
 .rs-head { margin: 24px 0 36px; }
-.rs-kicker { margin-bottom: 14px; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #a3a3a3; }
 .rs-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
 .rs-stats > div { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; }
 .rs-stats > div + div { padding-inline-start: 22px; border-inline-start: 1px solid var(--line); }
@@ -1651,4 +1650,41 @@ a.pj-card:focus-visible .pj-go { opacity: 1; transform: none; }
   .page-head { margin-bottom: 28px; }
   .block + .block { margin-top: 44px; }
   .section-head { margin-bottom: 16px; }
+}
+
+/* Headings wear Bricolage Grotesque, served from this site like the other faces. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* The other pages open like Projects: one arrow, two words, one line, all on
+   the same left edge, and the section under them starting close by. */
+.page-head, .rs-head { margin: 0; padding-top: clamp(22px, 3vw, 34px); }
+.page-head .back, .rs-head .back { width: 38px; height: 38px; margin: 0 0 18px; }
+.page-head .back svg, .rs-head .back svg { width: 18px; height: 18px; }
+.page-title { margin-top: 0; font-family: var(--display); font-size: clamp(2rem, 5.4vw, 2.7rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+.page-lead { max-width: 30em; margin-top: 12px; font-size: 1rem; line-height: 1.8; }
+.page-head + .block { margin-top: clamp(22px, 3vw, 28px); }
+.rs-head + .rs-stats { margin-top: clamp(22px, 3vw, 28px); }
+.rs-head .btn { margin-top: 22px; }
+@media (max-width: 560px) {
+  .page-head .back, .rs-head .back { width: 36px; height: 36px; margin-bottom: 14px; }
+  .page-title { font-size: 1.9rem; }
+  .page-lead { font-size: .95rem; }
+  .page-head + .block, .rs-head + .rs-stats { margin-top: 20px; }
 }
