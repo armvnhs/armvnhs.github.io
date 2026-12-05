@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" href="{{ fav | uri_escape }}">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/style.css?v={{ site.time | date: '%s' }}">
-<script>document.documentElement.className+=" js";try{if(localStorage.getItem("lang")==="fa")document.documentElement.dataset.lang="fa"}catch(e){}</script>
+<script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 <main class="wrap">
@@ -44,7 +44,6 @@
 <nav class="nav dock" aria-label="Main">
 <a href="/" data-tip="Home" aria-label="Home"{% if page.nav == 'work' %} class="active" aria-current="page"{% endif %}>{% include dock-icon.html name="home" %}</a>
 <a href="/projects/" data-tip="Projects" aria-label="Projects"{% if page.nav == 'projects' %} class="active" aria-current="page"{% endif %}>{% include dock-icon.html name="projects" %}</a>
-<a href="/blog/" data-tip="Blog" aria-label="Blog"{% if page.nav == 'blog' %} class="active" aria-current="page"{% endif %}>{% include dock-icon.html name="blog" %}</a>
 <a href="/favorites/" data-tip="Favorites" aria-label="Favorites"{% if page.nav == 'favorites' %} class="active" aria-current="page"{% endif %}>{% include dock-icon.html name="favorites" %}</a>
 <a href="/resume/" data-tip="Resume" aria-label="Resume"{% if page.nav == 'resume' %} class="active" aria-current="page"{% endif %}>{% include dock-icon.html name="resume" %}</a>
 <span class="dock-sep" aria-hidden="true"></span>
@@ -76,13 +75,6 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
     els.forEach(function(e){io.observe(e)});
   }else els.forEach(function(e){e.classList.add("in")});
-  document.querySelectorAll(".lang-toggle").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var fa=root.dataset.lang!=="fa";
-      if(fa)root.dataset.lang="fa";else delete root.dataset.lang;
-      try{localStorage.setItem("lang",fa?"fa":"en")}catch(e){}
-    });
-  });
   document.querySelectorAll(".card").forEach(function(c){
     c.addEventListener("pointermove",function(e){
       if(e.pointerType!=="mouse")return;
